@@ -23,6 +23,7 @@
     "config_update_interval": 10000,
     "jobs_restart_timeOut": 10000,
     "header_text": "COMPANY NAME",
+    "hide_header": false,
     "video_stall_timeout": 15000,
     "content_video_volume": 0,
     "content_present_interval": 10000,

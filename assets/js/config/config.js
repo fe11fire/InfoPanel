@@ -119,7 +119,10 @@ class Config {
         h_info = $('#div_info_line').height();
         $('#div_col_content').css('height', (h - h_info) + 'px');
         $('#div_col_info').css('height', (h - h_info) + 'px');
-        $('#div_content_area').css('height', (h - h_info - $('#div_header').height()) + 'px');
+        const hideHeader = config.getByName('hide_header') === true;
+        const header = $('#div_header').toggleClass('d-none', hideHeader);
+        const headerHeight = hideHeader ? 0 : header.height();
+        $('#div_content_area').css('height', (h - h_info - headerHeight) + 'px');
     }
 
     clearTimer(t) {

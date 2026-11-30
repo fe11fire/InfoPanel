@@ -51,6 +51,7 @@ class ConfigRules {
         with_birthday: { check: this.boolean, expected: 'true или false' },
         with_next_birthdays: { check: this.boolean, expected: 'true или false' },
         header_text: { check: this.string, expected: 'строка' },
+        hide_header: { check: this.boolean, expected: 'true или false' },
         path_video: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         path_images: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         path_pdf: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
