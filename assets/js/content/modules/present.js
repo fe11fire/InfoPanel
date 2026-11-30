@@ -30,7 +30,7 @@ class Present {
                 .append(
                     $('<div></div>')
                         .attr('id', 'div_present_title')
-                        .addClass('w-100 position-absolute d-none')
+                        .addClass('w-100 d-none')
                         .append(
                             $('<div></div>')
                                 .addClass('w-75 mx-auto')

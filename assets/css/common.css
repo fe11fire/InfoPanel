@@ -162,6 +162,7 @@ body {
 }
 
 #div_present_title {
+  position: absolute;
   bottom: 0px;
   max-height: var(--present-title-max-height, 30%);
   overflow: hidden;
@@ -177,6 +178,25 @@ body {
   color: #fff;
   text-shadow: -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black,
     2px 2px 0 black;
+}
+
+html.present-title-below #div_present {
+  display: flex;
+  flex-direction: column;
+}
+
+html.present-title-below #div_present > #swiper {
+  flex: 1 1 0;
+  min-height: 1px;
+}
+
+html.present-title-below #div_present_title {
+  position: static;
+  flex: 0 0 auto;
+  max-height: min(var(--present-title-max-height, 30%), calc(100% - 1px));
+  background: var(--content_text_background_color);
+  color: var(--content_text_color);
+  text-shadow: none;
 }
 
 #div_present_title_text {

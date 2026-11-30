@@ -58,9 +58,9 @@ html:not([data-theme="classic"]) #div_birthday { background-image: none !importa
 html:not([data-theme="classic"]) .span_birthday_name,
 html:not([data-theme="classic"]) .span_next_birthday_name,
 html:not([data-theme="classic"]) .span_next_birthday_date { letter-spacing: 0; font-weight: 600; }
-html:not([data-theme="classic"]) #div_present_title {
+html:not([data-theme="classic"]) #div_present_title { font-family: var(--font_body); }
+html:not([data-theme="classic"], .present-title-below) #div_present_title {
   background: linear-gradient(transparent, #000c);
-  font-family: var(--font_body);
   text-shadow: 0 2px 4px #000;
 }
 html:not([data-theme="classic"]) #div_present_title_text { padding-block: calc(1rem + 20px) calc(.25rem + 20px); }

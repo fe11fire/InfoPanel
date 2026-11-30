@@ -36,6 +36,7 @@ class Default {
         video_stall_timeout: 15000, // Пропуск видео без прогресса, мс
         content_video_volume: 0.5, //content video volume form 0 to 1
         content_present_interval: 10000,
+        content_present_title_below: false,
         content_present_title_max_height_percent: 30,
         content_present_sort: "default",
         content_img_interval: 10000,

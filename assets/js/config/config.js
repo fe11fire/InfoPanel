@@ -108,8 +108,13 @@ class Config {
         const captionLimitChanged = rootStyle.getPropertyValue('--present-title-max-height') !== captionLimit;
         rootStyle.setProperty('--present-title-max-height', captionLimit);
 
+        const rootClasses = document.documentElement.classList;
+        const titleBelow = this.getByName('content_present_title_below');
+        const titlePositionChanged = rootClasses.contains('present-title-below') !== titleBelow;
+        rootClasses.toggle('present-title-below', titleBelow);
+
         Config.updateElementsSize(this);
-        if (captionLimitChanged) Present.refitVisibleTitle();
+        if (captionLimitChanged || titlePositionChanged) Present.refitVisibleTitle();
 
     }
 
