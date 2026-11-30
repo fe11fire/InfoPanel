@@ -181,19 +181,21 @@ body {
 }
 
 html.present-title-below #div_present {
+  --present-panel-gap: 12px;
   display: flex;
   flex-direction: column;
+  gap: var(--present-panel-gap);
 }
 
 html.present-title-below #div_present > #swiper {
   flex: 1 1 0;
-  min-height: 1px;
+  min-height: 3px;
 }
 
 html.present-title-below #div_present_title {
   position: static;
   flex: 0 0 auto;
-  max-height: min(var(--present-title-max-height, 30%), calc(100% - 1px));
+  max-height: min(var(--present-title-max-height, 30%), calc(100% - var(--present-panel-gap) - 3px));
   background: var(--content_text_background_color);
   color: var(--content_text_color);
   text-shadow: none;

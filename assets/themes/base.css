@@ -9,6 +9,9 @@
   --panel_accent: #8bb9fa;
   --panel_muted: #a6b4c8;
   --panel_radius: 18px;
+  --panel_top_spacing: 20px;
+  --panel_inner_spacing: 20px;
+  --panel_bottom_spacing: 16px;
 }
 
 html:not([data-theme="classic"]) body { font-family: var(--font_body); }
@@ -21,19 +24,27 @@ html:not([data-theme="classic"]) #div_header {
   letter-spacing: .025em;
 }
 html:not([data-theme="classic"]) #div_header p { text-align: left !important; }
-html:not([data-theme="classic"]) #div_content_area { padding-top: 20px; padding-bottom: 16px; }
+html:not([data-theme="classic"]) #div_content_area { padding-top: var(--panel_top_spacing); padding-bottom: var(--panel_bottom_spacing); }
 html:not([data-theme="classic"]) #div_col_info { padding-right: 20px; gap: 12px; }
+html:not([data-theme="classic"]) #div_col_info > .row:first-child {
+  margin-top: var(--panel_top_spacing);
+}
 html:not([data-theme="classic"]) #div_col_info.order-1 { padding-left: 0; padding-right: 24px; }
 html:not([data-theme="classic"]) #div_col_content.order-2 + #div_col_info { padding-left: 0; }
 html:not([data-theme="classic"]) #div_logo,
 html:not([data-theme="classic"]) #div_calendar,
 html:not([data-theme="classic"]) #div_clock {
   margin: 0;
-  padding: 20px 6px;
+  padding: var(--panel_inner_spacing) 6px;
   background: var(--panel_surface);
   border: 1px solid var(--panel_border);
   border-radius: var(--panel_radius);
 }
+html:not([data-theme="classic"]) #div_present .swiper-slide {
+  padding-block: var(--panel_inner_spacing);
+  background-origin: content-box;
+}
+html:not([data-theme="classic"]) #div_clock { margin-bottom: var(--panel_bottom_spacing); }
 html:not([data-theme="classic"]) #div_logo img { max-width: 100%; object-fit: contain; }
 html:not([data-theme="classic"]) .p_calendar_day { font-weight: 400; letter-spacing: -.065em; }
 html:not([data-theme="classic"]) .p_calendar_month,
@@ -44,7 +55,9 @@ html:not([data-theme="classic"]) .digitclock_colon { width: .35em; padding-left:
 html:not([data-theme="classic"]) #div_text,
 html:not([data-theme="classic"]) #div_birthdays,
 html:not([data-theme="classic"]) #div_img,
-html:not([data-theme="classic"]) #div_present,
+html:not([data-theme="classic"], .present-title-below) #div_present,
+html.present-title-below:not([data-theme="classic"]) #div_present > #swiper,
+html.present-title-below:not([data-theme="classic"]) #div_present_title,
 html:not([data-theme="classic"]) #div_pdf {
   border: 1px solid var(--panel_border);
   border-radius: var(--panel_radius);

@@ -132,7 +132,7 @@ class Config {
         $('#div_col_info').css('height', (h - h_info) + 'px');
         const hideHeader = config.getByName('hide_header') === true;
         const header = $('#div_header').toggleClass('d-none', hideHeader);
-        const headerHeight = hideHeader ? 0 : header.height();
+        const headerHeight = hideHeader ? 0 : header.outerHeight();
         $('#div_content_area').css('height', (h - h_info - headerHeight) + 'px');
     }
 
