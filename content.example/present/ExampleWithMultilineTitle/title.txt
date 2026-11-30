@@ -1,2 +1,7 @@
-Остановиться на минуту
-Вдохновение в простых вещах
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer pharetra ligula tincidunt odio lacinia fringilla. 
+Donec pharetra dolor in maximus vestibulum. Sed elementum lectus sed elementum aliquet. 
+Phasellus mauris nibh, viverra ut sem nec, ultricies commodo elit. 
+Quisque sagittis nisl eget arcu dapibus, et aliquam nulla faucibus. 
+Nunc luctus neque et tincidunt porta. Etiam facilisis, nulla et accumsan aliquam, orci sapien molestie dui, quis porttitor nisi augue nec purus. 
+Phasellus sit amet elit fermentum, lobortis lacus a, semper nisi. Nulla scelerisque, orci ultrices fringilla maximus, turpis erat placerat mauris, non tristique massa tellus id urna. 
+Pellentesque metus odio, accumsan sed eros varius, fermentum egestas elit. Duis eget ipsum sem. Suspendisse eu ultricies nisl.
