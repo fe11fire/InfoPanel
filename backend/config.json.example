@@ -27,6 +27,7 @@
     "video_stall_timeout": 15000,
     "content_video_volume": 0,
     "content_present_interval": 10000,
+    "content_present_title_max_height_percent": 30,
     "content_present_sort": "default",
     "content_pdf_interval": 10000,
     "content_img_interval": 10000,

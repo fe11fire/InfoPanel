@@ -21,6 +21,10 @@ class ConfigRules {
         },
         jobs_restart_timeOut: { check: this.positiveNumber, expected: 'число больше 0, мс' },
         content_present_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
+        content_present_title_max_height_percent: {
+            check: value => Number.isFinite(value) && value > 0 && value <= 100,
+            expected: 'число больше 0 и не больше 100'
+        },
         content_present_sort: {
             check: value => ['default', 'asc', 'desc'].includes(value),
             expected: '"default", "asc" или "desc"'

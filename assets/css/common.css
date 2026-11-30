@@ -163,20 +163,28 @@ body {
 
 #div_present_title {
   bottom: 0px;
+  max-height: var(--present-title-max-height, 30%);
+  overflow: hidden;
+  overflow-wrap: anywhere;
   background: linear-gradient(
     0deg,
     rgba(8, 24, 79, 1) 0%,
     rgba(8, 24, 79, 0) 100%
   );
   z-index: 1;
-}
-
-#div_present_title p {
   font-size: 24px;
   line-height: 1.1;
   color: #fff;
   text-shadow: -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black,
     2px 2px 0 black;
+}
+
+#div_present_title_text {
+  padding: 1rem 0 .25rem;
+}
+
+#div_present_title_text * {
+  font-size: inherit !important;
 }
 
 #div_text {

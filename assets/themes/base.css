@@ -60,9 +60,10 @@ html:not([data-theme="classic"]) .span_next_birthday_name,
 html:not([data-theme="classic"]) .span_next_birthday_date { letter-spacing: 0; font-weight: 600; }
 html:not([data-theme="classic"]) #div_present_title {
   background: linear-gradient(transparent, #000c);
-  padding: 20px 0;
+  font-family: var(--font_body);
+  text-shadow: 0 2px 4px #000;
 }
-html:not([data-theme="classic"]) #div_present_title p { font-family: var(--font_body); text-shadow: 0 2px 4px #000; }
+html:not([data-theme="classic"]) #div_present_title_text { padding-block: calc(1rem + 20px) calc(.25rem + 20px); }
 html:not([data-theme="classic"]) .clock { border: 2px solid var(--panel_accent); box-shadow: 0 0 50px #0002; }
 html:not([data-theme="classic"]) .hr::before,
 html:not([data-theme="classic"]) .sc::before { background: var(--panel_accent); }

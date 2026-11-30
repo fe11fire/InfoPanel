@@ -35,12 +35,38 @@ class Present {
                             $('<div></div>')
                                 .addClass('w-75 mx-auto')
                                 .append(
-                                    $('<p></p>')
-                                        .addClass('text-center pb-0 pt-3 pb-1 m-0'))
+                                    $('<div></div>')
+                                        .attr('id', 'div_present_title_text')
+                                        .addClass('text-center'))
 
                         )
                 )
         );
+        const presentation = document.querySelector('#div_present');
+        const caption = presentation.querySelector('#div_present_title');
+        Library.observeFit(presentation, () => Present.#fitTitle(caption));
+        Library.keepFit(caption, () => {
+            if (caption.style.fontSize !== '12px' && Present.#titleOverflows(caption)) {
+                Present.#fitTitle(caption);
+            }
+        });
+    }
+
+    static refitVisibleTitle() {
+        const caption = document.querySelector('#div_present_title:not(.d-none)');
+        if (caption) Present.#fitTitle(caption);
+    }
+
+    static #titleOverflows(caption) {
+        return caption.scrollHeight > caption.clientHeight || caption.scrollWidth > caption.clientWidth;
+    }
+
+    static #fitTitle(caption) {
+        if (!caption.clientWidth) return;
+        for (let size = 24; size >= 12; size--) {
+            caption.style.fontSize = size + 'px';
+            if (!Present.#titleOverflows(caption)) break;
+        }
     }
 
     async show() {
@@ -62,13 +88,16 @@ class Present {
                 .css('background-image', 'url("' + folder + Library.encodePath(name) + '")')));
             $('#swiper').empty().append(wrapper);
             if (title.length && title[0] !== '') {
-                Library.setLines('#div_present_title p', title);
+                Library.setLines('#div_present_title_text', title);
                 $('#div_present_title').removeClass('d-none');
             }
             $('#div_present').removeClass('d-none');
             // При первом показе родитель еще может быть скрыт заставкой.
             // Swiper нельзя инициализировать с нулевыми размерами.
             await Library.waitForSize(document.querySelector('#swiper'));
+            if (title.length && title[0] !== '') {
+                Present.#fitTitle(document.querySelector('#div_present_title'));
+            }
             await new Promise((resolve, reject) => {
                 const finish = error => {
                     if (finished) return;

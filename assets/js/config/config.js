@@ -103,7 +103,13 @@ class Config {
 
         $('#div_header p').empty().append(Library.markup(this.getByName('header_text')));
 
+        const captionLimit = this.getByName('content_present_title_max_height_percent') + '%';
+        const rootStyle = document.documentElement.style;
+        const captionLimitChanged = rootStyle.getPropertyValue('--present-title-max-height') !== captionLimit;
+        rootStyle.setProperty('--present-title-max-height', captionLimit);
+
         Config.updateElementsSize(this);
+        if (captionLimitChanged) Present.refitVisibleTitle();
 
     }
 
