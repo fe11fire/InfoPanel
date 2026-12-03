@@ -97,14 +97,16 @@ class Config {
         this.#t_update_interval = this.clearTimer(this.#t_update_interval);
         this.#t_update_interval = setInterval(() => { this.updateConfig() }, this.getByName('config_update_interval'));
 
+        const rootStyle = document.documentElement.style;
+        const captionPaddingChanged = ['present_title_padding_inline', 'present_title_padding_block']
+            .some(name => rootStyle.getPropertyValue('--' + name) !== this.getByName(name));
         Object.keys(Default.css).forEach(e => {
-            document.documentElement.style.setProperty("--" + e, this.getByName(e));
+            rootStyle.setProperty("--" + e, this.getByName(e));
         });
 
         $('#div_header p').empty().append(Library.markup(this.getByName('header_text')));
 
         const captionLimit = this.getByName('content_present_title_max_height_percent') + '%';
-        const rootStyle = document.documentElement.style;
         const captionLimitChanged = rootStyle.getPropertyValue('--present-title-max-height') !== captionLimit;
         rootStyle.setProperty('--present-title-max-height', captionLimit);
 
@@ -114,7 +116,7 @@ class Config {
         rootClasses.toggle('present-title-below', titleBelow);
 
         Config.updateElementsSize(this);
-        if (captionLimitChanged || titlePositionChanged) Present.refitVisibleTitle();
+        if (captionLimitChanged || captionPaddingChanged || titlePositionChanged) Present.refitVisibleTitle();
 
     }
 

@@ -76,6 +76,8 @@ class Default {
         padding_bottom: '20px',
         padding_left: '50px',
         padding_right: '50px',
+        present_title_padding_inline: '24px',
+        present_title_padding_block: '8px',
         header_height: '80px',
         header_font_size: '26px',
         header_color: '#fff',
