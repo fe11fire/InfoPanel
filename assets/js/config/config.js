@@ -98,7 +98,7 @@ class Config {
         this.#t_update_interval = setInterval(() => { this.updateConfig() }, this.getByName('config_update_interval'));
 
         const rootStyle = document.documentElement.style;
-        const captionPaddingChanged = ['present_title_padding_inline', 'present_title_padding_block']
+        const captionPaddingChanged = ['content_present_title_padding_inline', 'content_present_title_padding_block']
             .some(name => rootStyle.getPropertyValue('--' + name) !== this.getByName(name));
         Object.keys(Default.css).forEach(e => {
             rootStyle.setProperty("--" + e, this.getByName(e));

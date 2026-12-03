@@ -74,7 +74,7 @@ class ConfigRules {
         cursor: 'cursor', background_color: 'background',
         padding_top: 'padding-top', padding_bottom: 'padding-bottom',
         padding_left: 'padding-left', padding_right: 'padding-right',
-        present_title_padding_inline: 'padding-left', present_title_padding_block: 'padding-top',
+        content_present_title_padding_inline: 'padding-left', content_present_title_padding_block: 'padding-top',
         header_height: 'height', header_font_size: 'font-size', header_color: 'color',
         info_line_background_color: 'background', info_line_height: 'height',
         logo_width: 'width', calendar_color: 'color', calendar_day_font_size: 'font-size',
