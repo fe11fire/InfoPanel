@@ -33,12 +33,8 @@ class Present {
                         .addClass('w-100 d-none')
                         .append(
                             $('<div></div>')
-                                .addClass('w-75 mx-auto')
-                                .append(
-                                    $('<div></div>')
-                                        .attr('id', 'div_present_title_text')
-                                        .addClass('text-center'))
-
+                                .attr('id', 'div_present_title_text')
+                                .addClass('text-center')
                         )
                 )
         );
@@ -63,7 +59,7 @@ class Present {
 
     static #fitTitle(caption) {
         if (!caption.clientWidth) return;
-        for (let size = 24; size >= 12; size--) {
+        for (let size = 48; size >= 12; size--) {
             caption.style.fontSize = size + 'px';
             if (!Present.#titleOverflows(caption)) break;
         }

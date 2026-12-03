@@ -5,6 +5,8 @@
   --padding_bottom: 20px;
   --padding_left: 50px;
   --padding_right: 50px;
+  --present-title-padding-inline: 24px;
+  --present-title-padding-block: 8px;
   --info_line_background_color: linear-gradient(#08184f, #9198e5);
   --info_line_height: 76px;
   --header_height: 80px;
@@ -173,7 +175,7 @@ body {
     rgba(8, 24, 79, 0) 100%
   );
   z-index: 1;
-  font-size: 24px;
+  font-size: 48px;
   line-height: 1.1;
   color: #fff;
   text-shadow: -2px -2px 0 black, 2px -2px 0 black, -2px 2px 0 black,
@@ -202,7 +204,7 @@ html.present-title-below #div_present_title {
 }
 
 #div_present_title_text {
-  padding: 1rem 0 .25rem;
+  padding: var(--present-title-padding-block) var(--present-title-padding-inline);
 }
 
 #div_present_title_text * {
