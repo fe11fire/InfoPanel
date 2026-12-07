@@ -22,7 +22,7 @@ class ConfigRules {
         jobs_restart_timeOut: { check: this.positiveNumber, expected: 'число больше 0, мс' },
         content_present_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
         content_present_title_below: { check: this.boolean, expected: 'true или false' },
-        content_present_title_max_height_percent: {
+        content_title_max_height_percent: {
             check: value => Number.isFinite(value) && value > 0 && value <= 100,
             expected: 'число больше 0 и не больше 100'
         },
@@ -30,6 +30,9 @@ class ConfigRules {
             check: value => ['default', 'asc', 'desc'].includes(value),
             expected: '"default", "asc" или "desc"'
         },
+        content_holidays_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
+        content_holidays_before_days: { check: n => this.nonNegativeInteger(n) && n <= 366, expected: 'целое число от 0 до 366 дней' },
+        content_holidays_after_days: { check: n => this.nonNegativeInteger(n) && n <= 366, expected: 'целое число от 0 до 366 дней' },
         content_pdf_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
         content_img_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
         content_text_interval: { check: this.positiveNumber, expected: 'число больше 0, мс' },
@@ -47,6 +50,7 @@ class ConfigRules {
         show_errors: { check: this.boolean, expected: 'true или false' },
         matrix_enable: { check: this.boolean, expected: 'true или false' },
         side_changing: { check: this.boolean, expected: 'true или false' },
+        with_holidays: { check: this.boolean, expected: 'true или false' },
         with_present: { check: this.boolean, expected: 'true или false' },
         with_pdf: { check: this.boolean, expected: 'true или false' },
         with_imgs: { check: this.boolean, expected: 'true или false' },
@@ -60,6 +64,7 @@ class ConfigRules {
         path_video: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         path_images: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         path_pdf: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
+        path_holidays: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         path_present: { check: this.path, expected: 'относительный путь внутри сайта от каталога backend' },
         content_extensions_ignore: {
             check: value => value && typeof value === 'object' && !Array.isArray(value) && Array.isArray(value.common)
@@ -74,7 +79,7 @@ class ConfigRules {
         cursor: 'cursor', background_color: 'background',
         padding_top: 'padding-top', padding_bottom: 'padding-bottom',
         padding_left: 'padding-left', padding_right: 'padding-right',
-        content_present_title_padding_inline: 'padding-left', content_present_title_padding_block: 'padding-top',
+        content_title_padding_inline: 'padding-left', content_title_padding_block: 'padding-top',
         header_height: 'height', header_font_size: 'font-size', header_color: 'color',
         info_line_background_color: 'background', info_line_height: 'height',
         logo_width: 'width', calendar_color: 'color', calendar_day_font_size: 'font-size',

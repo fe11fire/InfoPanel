@@ -30,22 +30,17 @@ class Present {
                 .append(
                     $('<div></div>')
                         .attr('id', 'div_present_title')
-                        .addClass('w-100 d-none')
+                        .addClass('content-title w-100 d-none')
                         .append(
                             $('<div></div>')
                                 .attr('id', 'div_present_title_text')
-                                .addClass('text-center')
+                                .addClass('content-title-text text-center')
                         )
                 )
         );
         const presentation = document.querySelector('#div_present');
         const caption = presentation.querySelector('#div_present_title');
-        Library.observeFit(presentation, () => Present.#fitTitle(caption));
-        Library.keepFit(caption, () => {
-            if (caption.style.fontSize !== '12px' && Present.#titleOverflows(caption)) {
-                Present.#fitTitle(caption);
-            }
-        });
+        ContentTitle.observe(presentation, caption);
     }
 
     static refitVisibleTitle() {
@@ -53,16 +48,8 @@ class Present {
         if (caption) Present.#fitTitle(caption);
     }
 
-    static #titleOverflows(caption) {
-        return caption.scrollHeight > caption.clientHeight || caption.scrollWidth > caption.clientWidth;
-    }
-
     static #fitTitle(caption) {
-        if (!caption.clientWidth) return;
-        for (let size = 48; size >= 12; size--) {
-            caption.style.fontSize = size + 'px';
-            if (!Present.#titleOverflows(caption)) break;
-        }
+        ContentTitle.fit(caption);
     }
 
     async show() {

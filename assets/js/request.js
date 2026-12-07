@@ -9,6 +9,7 @@ class Request {
         text: 'Проверьте ответ API и каталог из path_text в backend/config.json.',
         birthdays: 'Проверьте ответ API и файл из path_birthday и file_birthday в backend/config.json.',
         birthday: 'Проверьте ответ API и файл из path_birthday и file_birthday в backend/config.json.',
+        holidays: 'Проверьте каталог path_holidays и файлы holiday.json.',
         holiday: 'Проверьте ответ API и файл из path_holiday и file_holiday в backend/config.json.'
     };
 
@@ -102,6 +103,15 @@ class Request {
             return;
         }
         if (!payload || !Array.isArray(payload.result)) throw new Error('ожидался массив result');
+        if (route === 'holidays') {
+            const safe = name => typeof name === 'string' && name !== '' && name !== '.' && name !== '..' && !/[\\/\x00:]/.test(name);
+            for (const item of payload.result) {
+                if (!item || !safe(item.folder) || typeof item.description !== 'string' ||
+                    !Array.isArray(item.images) || !item.images.every(safe) ||
+                    (item.error !== undefined && typeof item.error !== 'string')) throw new Error('некорректная запись каталога праздников');
+            }
+            return;
+        }
         if (route !== 'birthdays') {
             const invalid = payload.result.findIndex(item => typeof item !== 'string');
             if (invalid !== -1) throw new Error('в записи №' + (invalid + 1) + ' массива result ожидалась строка');

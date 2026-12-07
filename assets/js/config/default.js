@@ -8,6 +8,7 @@ class Default {
         path_video: "content/video",
         path_present: "content/present",
         path_pdf: "content/pdf",
+        path_holidays: "content/holidays",
         path_birthday: "content/birthday",
         file_birthday: "birthday.txt",
         path_holiday: "content/holiday",
@@ -37,10 +38,13 @@ class Default {
         content_video_volume: 0.5, //content video volume form 0 to 1
         content_present_interval: 10000,
         content_present_title_below: false,
-        content_present_title_max_height_percent: 30,
+        content_title_max_height_percent: 30,
         content_present_sort: "default",
         content_img_interval: 10000,
         content_pdf_interval: 10000,
+        content_holidays_interval: 10000,
+        content_holidays_before_days: 0,
+        content_holidays_after_days: 0,
         content_text_interval: 10000,
         content_birthdays_interval: 10000,
         birthday_leap_day: "less", // 29 февраля: less — 28 февраля, more — 1 марта
@@ -51,6 +55,7 @@ class Default {
         // Включение модулей. Имя настройки - with_ плюс статическое name модуля.
         // Выключенный модуль не опрашивает backend и убирается из очереди.
         with_present: true,
+        with_holidays: true,
         with_imgs: true,
         with_pdf: true,
         with_text: true,
@@ -76,8 +81,8 @@ class Default {
         padding_bottom: '20px',
         padding_left: '50px',
         padding_right: '50px',
-        content_present_title_padding_inline: '24px',
-        content_present_title_padding_block: '8px',
+        content_title_padding_inline: '24px',
+        content_title_padding_block: '8px',
         header_height: '80px',
         header_font_size: '26px',
         header_color: '#fff',

@@ -9,7 +9,9 @@
 Откройте `backend/config.json` в Блокноте и добавьте или измените свойство внутри существующего объекта:
 
 ```json
-"theme": "hi-tech"
+{
+  "theme": "hi-tech"
+}
 ```
 
 Сохраните файл. При следующем обновлении конфигурации панель применит оформление без перезагрузки страницы и прерывания текущего показа.
@@ -25,6 +27,8 @@
 Скриншоты сделаны на текущем демонстрационном контенте; для каждого примера включен соответствующий блок.
 
 Темы меняют оформление шапки, календаря, часов, текстов, дней рождения, нижней строки и обрамления медиа. Режим [подписи под слайдом](configuration.md#раскладка-панели-и-подписей) разделяет презентацию на два блока. В темах с рамками каждый блок получает собственную рамку с цветом и радиусом темы. Подпись использует фон и цвет объявлений. При скрытой шапке верхние края логотипа и контента выровнены. Нижний край часов выровнен с нижним краем контента. Изображения и страницы PDF сохраняют собственные цвета: тема не перекрашивает содержимое файлов.
+
+Подпись праздника всегда находится под изображением в отдельном блоке. Для презентаций и праздников общие настройки: `content_title_padding_inline`, `content_title_padding_block` и `content_title_max_height_percent`. Общие CSS-классы — `.content-title` и `.content-title-text`; подгонкой шрифта управляет `ContentTitle`.
 
 ## Как сочетаются тема и настройки
 
@@ -70,7 +74,7 @@ assets/themes/my-theme/
 | `--panel_top_spacing`, `--panel_bottom_spacing` | Общие внешние отступы для выравнивания верхних и нижних краев блоков в темах с рамками |
 | `--panel_inner_spacing` | Вертикальный внутренний отступ логотипа, календаря, часов и слайдов |
 | `--font_body`, `--font_header`, `--font_display`, `--font_clock` | Основной текст, шапка, крупные надписи и цифровые часы |
-| `--content_text_color`, `--content_text_background_color` | Текст и фон объявлений и подписи под слайдом |
+| `--content_text_color`, `--content_text_background_color` | Текст и фон объявлений и подписей под слайдом и изображением праздника |
 | `--content_birthdays_name_color`, `--content_birthdays_date_color` | Имена и даты основного списка |
 | `--content_birthdays_date_prev_color` | Прошедшие даты |
 | `--content_birthdays_date_today_color`, `--content_birthdays_name_today_color` | Сегодняшние даты и имена |
@@ -80,7 +84,7 @@ assets/themes/my-theme/
 
 ### Более глубокое оформление
 
-У корневого элемента есть атрибут `data-theme` с именем активной темы. Основные точки оформления: `#div_header`, `#div_logo`, `#div_calendar`, `#div_clock`, `#div_content_area`, `#div_info_line`, `#div_text`, `#div_birthdays`, `#div_present_title`.
+У корневого элемента есть атрибут `data-theme` с именем активной темы. Основные точки оформления: `#div_header`, `#div_logo`, `#div_calendar`, `#div_clock`, `#div_content_area`, `#div_info_line`, `#div_text`, `#div_birthdays`, `#div_present_title`, `#div_holidays`, `#div_holidays_image`, `#div_holidays_title`.
 
 ```css
 html[data-theme="my-theme"] #div_header {

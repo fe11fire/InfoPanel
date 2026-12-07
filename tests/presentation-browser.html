@@ -13,7 +13,7 @@ const Request={getData:async(url,data)=>({result:data.title?[]:['01-LakeAtDawn.j
 const legacy=new URLSearchParams(location.search).has('legacy');
 const RealSwiper=Swiper; let visited=[]; let measured=[];
 Swiper=class {constructor(selector,options){measured.push(document.querySelector(selector).clientWidth+'x'+document.querySelector(selector).clientHeight);if(legacy)options.autoplay.waitForTransition=true;const onChange=options.on.slideChange;options.on.slideChange=function(){visited.push(this.activeIndex);onChange();};return new RealSwiper(selector,options);}};
-</script><script src="assets/js/content/modules/present.js"></script>
+</script><script src="assets/js/content/contentTitle.js"></script><script src="assets/js/content/modules/present.js"></script>
 <script>
 (async()=>{
 for(let round=1;round<=(legacy?1:2);round++)for(let effect=0;effect<3;effect++){

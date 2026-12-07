@@ -29,12 +29,13 @@ type settings struct {
 	Present      string `json:"path_present"`
 	Birthday     string `json:"path_birthday"`
 	BirthdayFile string `json:"file_birthday"`
+	Holidays     string `json:"path_holidays"`
 	Holiday      string `json:"path_holiday"`
 	HolidayFile  string `json:"file_holiday"`
 }
 
 func (b backend) readConfig() (settings, json.RawMessage, error) {
-	cfg := settings{ServerIP: "127.0.0.1", ServerPort: 8084, PDF: "../content/pdf", BirthdayFile: "birthday.txt", HolidayFile: "holiday.txt"}
+	cfg := settings{ServerIP: "127.0.0.1", ServerPort: 8084, PDF: "../content/pdf", Holidays: "../content/holidays", BirthdayFile: "birthday.txt", HolidayFile: "holiday.txt"}
 	data, err := os.ReadFile(filepath.Join(b.dir, "config.json"))
 	if err != nil {
 		return cfg, nil, err
@@ -197,6 +198,18 @@ func (b backend) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		result = withContent(b, cfg.PDF, pdfList)
+	case "/holidays":
+		root, err := os.OpenRoot(b.contentPath(cfg.Holidays))
+		if err != nil {
+			if errors.Is(err, fs.ErrNotExist) {
+				writeJSON(w, map[string]any{"result": []holidayFolder{}})
+				return
+			}
+			http.Error(w, "cannot read holidays directory", http.StatusInternalServerError)
+			return
+		}
+		defer root.Close()
+		result = readHolidays(root.FS())
 	case "/video":
 		result = list(cfg.Video)
 	case "/img", "/imgs":

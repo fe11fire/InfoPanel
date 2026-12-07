@@ -7,7 +7,7 @@ class ContentRouter {
     // static #sources = [Present];
     // static #sources = [Text];
     // static #sources = [Video];
-    static #sources = [Present, Img, Text, Birthdays, Video, Pdf];
+    static #sources = [Present, Img, Text, Birthdays, Video, Pdf, Holidays];
 
 
     static async #addJobs(myClass, testData = undefined) {
@@ -21,7 +21,7 @@ class ContentRouter {
             let data = await myClass.getData(testData);
             if (data.result) {
                 data.result.forEach(e => {
-                    if (typeof e === 'string' || Array.isArray(e)) {
+                    if (typeof e === 'string' || Array.isArray(e) || (myClass === Holidays && e && typeof e === 'object')) {
                         jobs.push(myClass.makeJob(e));
                     }
                 });

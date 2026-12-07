@@ -50,7 +50,7 @@ class Config {
             if (typeof Themes !== 'undefined' && this.isset(Themes.values[name])) return Themes.values[name];
             return Default.css[name]
         }
-        if (['path_video', 'path_images', 'path_present', 'path_pdf'].includes(name)) {
+        if (['path_video', 'path_images', 'path_present', 'path_pdf', 'path_holidays'].includes(name)) {
             return '../' + Default.paths[name];
         }
         console.log('Config ' + name + ' not found');
@@ -98,7 +98,7 @@ class Config {
         this.#t_update_interval = setInterval(() => { this.updateConfig() }, this.getByName('config_update_interval'));
 
         const rootStyle = document.documentElement.style;
-        const captionPaddingChanged = ['content_present_title_padding_inline', 'content_present_title_padding_block']
+        const captionPaddingChanged = ['content_title_padding_inline', 'content_title_padding_block']
             .some(name => rootStyle.getPropertyValue('--' + name) !== this.getByName(name));
         Object.keys(Default.css).forEach(e => {
             rootStyle.setProperty("--" + e, this.getByName(e));
@@ -106,9 +106,9 @@ class Config {
 
         $('#div_header p').empty().append(Library.markup(this.getByName('header_text')));
 
-        const captionLimit = this.getByName('content_present_title_max_height_percent') + '%';
-        const captionLimitChanged = rootStyle.getPropertyValue('--present-title-max-height') !== captionLimit;
-        rootStyle.setProperty('--present-title-max-height', captionLimit);
+        const captionLimit = this.getByName('content_title_max_height_percent') + '%';
+        const captionLimitChanged = rootStyle.getPropertyValue('--content-title-max-height') !== captionLimit;
+        rootStyle.setProperty('--content-title-max-height', captionLimit);
 
         const rootClasses = document.documentElement.classList;
         const titleBelow = this.getByName('content_present_title_below');
@@ -116,7 +116,10 @@ class Config {
         rootClasses.toggle('present-title-below', titleBelow);
 
         Config.updateElementsSize(this);
-        if (captionLimitChanged || captionPaddingChanged || titlePositionChanged) Present.refitVisibleTitle();
+        if (captionLimitChanged || captionPaddingChanged || titlePositionChanged) {
+            Present.refitVisibleTitle();
+            if (typeof Holidays !== 'undefined') Holidays.refitVisibleTitle();
+        }
 
     }
 

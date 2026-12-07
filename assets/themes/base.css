@@ -58,6 +58,8 @@ html:not([data-theme="classic"]) #div_img,
 html:not([data-theme="classic"], .present-title-below) #div_present,
 html.present-title-below:not([data-theme="classic"]) #div_present > #swiper,
 html.present-title-below:not([data-theme="classic"]) #div_present_title,
+html:not([data-theme="classic"]) #div_holidays_image,
+html:not([data-theme="classic"]) #div_holidays_title,
 html:not([data-theme="classic"]) #div_pdf {
   border: 1px solid var(--panel_border);
   border-radius: var(--panel_radius);

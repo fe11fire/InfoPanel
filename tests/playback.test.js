@@ -6,7 +6,7 @@ function deferred() { let resolve; const promise = new Promise(r => resolve = r)
 function router() {
     const reports = [], waits = [];
     const ctx = vm.createContext({ console: { log() {} },
-        Present: {}, Img: {}, Text: {}, Birthdays: {}, Video: {}, Pdf: {},
+        Present: {}, Img: {}, Text: {}, Birthdays: {}, Video: {}, Pdf: {}, Holidays: {},
         PanelErrors: { report: (...args) => reports.push(args) },
         Library: { delay: () => { const wait = deferred(); waits.push(wait); return wait.promise; } },
         config: { getByName: () => 10000 }, checkScreensaver() {}, hideScreensaver() {}

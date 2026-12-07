@@ -142,6 +142,14 @@ test('file lists apply common and module exclusions regardless of extension case
     assert.equal((await x.Request.getData('/present', { path: 'Slides', title: 'true' }, ['notes.TXT'])).result.length, 1);
 });
 
+test('holiday delivery accepts opaque descriptions and rejects unsafe media paths', async () => {
+    const x = setup();
+    const item = { folder: 'Any folder', description: '{opaque', images: ['a.JPG', 'b.svg'] };
+    assert.equal((await x.Request.getData('/holidays', {}, [item])).result.length, 1);
+    assert.equal((await x.Request.getData('/holidays', {}, [{ ...item, images: ['../a.jpg'] }])).failed, true);
+    assert.equal((await x.Request.getData('/holidays', {}, [{ ...item, folder: '..' }])).failed, true);
+});
+
 test('routers remove failed sources, keep healthy sources and restore on recovery', async () => {
     const x = setup();
     let failing = false;
@@ -150,7 +158,7 @@ test('routers remove failed sources, keep healthy sources and restore on recover
         Config: { isEnabled: source => source.name !== 'pdf' },
         config: { getByName: () => ({ common: [] }) }
     });
-    for (const name of ['Present', 'Img', 'Text', 'Birthdays', 'Video', 'Pdf', 'Birthday', 'NextBirthdays']) {
+    for (const name of ['Present', 'Img', 'Text', 'Birthdays', 'Video', 'Pdf', 'Holidays', 'Birthday', 'NextBirthdays']) {
         context[name] = {
             name: name.toLowerCase(),
             async getData() {
@@ -165,14 +173,14 @@ test('routers remove failed sources, keep healthy sources and restore on recover
         + '\nglobalThis.routers = { ContentRouter, LineRouter };', context);
     const { ContentRouter, LineRouter } = context.routers;
     await ContentRouter.updateJobs(); await LineRouter.updateLines();
-    assert.equal(ContentRouter.jobs.length, 5); assert.equal(LineRouter.lines.length, 2);
+    assert.equal(ContentRouter.jobs.length, 6); assert.equal(LineRouter.lines.length, 2);
     failing = true;
     await ContentRouter.updateJobs(); await LineRouter.updateLines();
-    assert.equal(ContentRouter.jobs.length, 4); assert.equal(LineRouter.lines.length, 1);
+    assert.equal(ContentRouter.jobs.length, 5); assert.equal(LineRouter.lines.length, 1);
     assert.equal(x.icon.hidden, false);
     failing = false;
     await ContentRouter.updateJobs(); await LineRouter.updateLines();
-    assert.equal(ContentRouter.jobs.length, 5); assert.equal(LineRouter.lines.length, 2);
+    assert.equal(ContentRouter.jobs.length, 6); assert.equal(LineRouter.lines.length, 2);
     assert.equal(x.icon.hidden, false);
     x.tick(300000);
     assert.equal(x.icon.hidden, true);

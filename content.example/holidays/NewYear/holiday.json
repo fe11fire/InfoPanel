@@ -1,0 +1,11 @@
+{
+  "name": "Новый год",
+  "date": {
+    "type": "annual",
+    "month": 1,
+    "day": 1
+  },
+  "before_days": 7,
+  "after_days": 3,
+  "title": "С Новым годом!"
+}

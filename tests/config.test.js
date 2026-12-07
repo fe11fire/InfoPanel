@@ -15,6 +15,19 @@ function setup() {
         '\nglobalThis.api = { ConfigRules, Default, settings: new Config() };', context);
     return { ...context.api, reports, replies };
 }
+
+test('shared title settings apply without mutating input', async () => {
+    const x = setup();
+    const data = { content_title_padding_block: '3px',
+        content_title_max_height_percent: 45, content_title_padding_inline: '17px',
+        content_holidays_before_days: 2, content_holidays_after_days: 0 };
+    x.replies.push(data); await x.settings.init();
+    assert.equal(x.settings.getByName('content_title_padding_inline'), '17px');
+    assert.equal(x.settings.getByName('content_title_padding_block'), '3px');
+    assert.equal(x.settings.getByName('content_title_max_height_percent'), 45);
+    assert.equal(x.settings.getByName('content_holidays_after_days'), 0);
+    assert.equal(data.content_title_padding_block, '3px');
+});
 test('all default frontend settings have validation rules and pass them', () => {
     const x = setup();
     for (const name of Object.keys(x.Default.system)) assert.ok(x.ConfigRules.rules[name], name);

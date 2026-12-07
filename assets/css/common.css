@@ -5,8 +5,8 @@
   --padding_bottom: 20px;
   --padding_left: 50px;
   --padding_right: 50px;
-  --content_present_title_padding_inline: 24px;
-  --content_present_title_padding_block: 8px;
+  --content_title_padding_inline: 24px;
+  --content_title_padding_block: 8px;
   --info_line_background_color: linear-gradient(#08184f, #9198e5);
   --info_line_height: 76px;
   --header_height: 80px;
@@ -163,10 +163,10 @@ body {
   background-size: contain;
 }
 
-#div_present_title {
+.content-title {
   position: absolute;
   bottom: 0px;
-  max-height: var(--present-title-max-height, 30%);
+  max-height: var(--content-title-max-height, 30%);
   overflow: hidden;
   overflow-wrap: anywhere;
   background: linear-gradient(
@@ -197,21 +197,21 @@ html.present-title-below #div_present > #swiper {
 html.present-title-below #div_present_title {
   position: static;
   flex: 0 0 auto;
-  max-height: min(var(--present-title-max-height, 30%), calc(100% - var(--present-panel-gap) - 3px));
+  max-height: min(var(--content-title-max-height, 30%), calc(100% - var(--present-panel-gap) - 3px));
   background: var(--content_text_background_color);
   color: var(--content_text_color);
   text-shadow: none;
 }
 
-#div_present_title_text {
-  padding: var(--content_present_title_padding_block) var(--content_present_title_padding_inline);
+.content-title-text {
+  padding: var(--content_title_padding_block) var(--content_title_padding_inline);
 }
 
-#div_present_title_text p {
+.content-title-text p {
   margin-bottom: 0;
 }
 
-#div_present_title_text * {
+.content-title-text * {
   font-size: inherit !important;
 }
 
@@ -284,3 +284,13 @@ html.present-title-below #div_present_title {
 }
 #panel_error[hidden] { display: none; }
 #panel_error svg { display: block; width: 100%; height: 100%; }
+
+#div_holidays { display: flex; flex-direction: column; gap: 12px; }
+#div_holidays_image { flex: 1 1 0; min-height: 3px; overflow: hidden; }
+#div_holidays_image img { width: 100%; height: 100%; object-fit: contain; }
+#div_holidays_title {
+  position: static; flex: 0 0 auto;
+  max-height: min(var(--content-title-max-height, 30%), calc(100% - 15px));
+  background: var(--content_text_background_color); color: var(--content_text_color);
+  text-shadow: none; font-family: var(--font_body, fontContentText);
+}

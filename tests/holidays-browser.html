@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><title>Проверка праздников</title>
+<base href="../">
+<link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/themes/base.css">
+<link id="theme" rel="stylesheet" href="assets/themes/classic/theme.css">
+<style>body{padding:16px;background:#08184f;color:white}#div_content_area{width:850px;height:560px}button{margin:5px}</style>
+<button id="next-theme">Следующая тема</button><button id="no-title">Без подписи</button>
+<p id="status">Загрузка…</p><div id="div_content_area"></div>
+<script src="node_modules/jquery/dist/jquery.min.js"></script>
+<script src="assets/js/library.js"></script>
+<script src="assets/js/content/contentTitle.js"></script>
+<script src="assets/js/content/holidayRules.js"></script>
+<script>const Default={backend_url:'/'};
+const config={getByName:name=>({path_holidays:'../content.example/holidays',request_timeout:3000,content_holidays_interval:3600000})[name]};
+const PanelErrors={report:(_key,message)=>document.querySelector('#status').textContent=message};
+</script>
+<script src="assets/js/content/modules/holidays.js"></script>
+<script>
+Holidays.initContent();
+const themes=['classic','minimal','midnight','editorial','hi-tech']; let theme=0;
+document.querySelector('#next-theme').onclick=()=>{
+ theme=(theme+1)%themes.length;document.documentElement.dataset.theme=themes[theme];
+ document.querySelector('#theme').href='assets/themes/'+themes[theme]+'/theme.css';
+ document.querySelector('#status').textContent='Тема: '+themes[theme];
+};
+document.querySelector('#no-title').onclick=()=>document.querySelector('#div_holidays_title').classList.add('d-none');
+const resolved=HolidayRules.resolve(JSON.stringify({date:{type:'anniversary'},founded:'2019-06-15',title:'<years> отделу маркетинга'}),2,1,HolidayRules.parse('2026-06-14'));
+document.querySelector('#status').textContent='Ожидается: 7 лет отделу маркетинга; одна картинка, подпись снизу';
+new Holidays({folder:'Marketing',images:['team.svg'],...resolved}).show().catch(e=>PanelErrors.report('',e.message));
+</script></html>
