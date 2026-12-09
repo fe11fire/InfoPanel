@@ -35,6 +35,21 @@ test('annual windows include boundaries across year; per-file zero overrides def
     assert.equal(x.resolve('2026-12-31', rule, { before_days: 0 }, 3, 2), null);
     assert.equal(x.resolve('2027-01-02', rule, { after_days: 0 }, 3, 2), null);
 });
+test('calendar lists exact-day names independently of card titles, images and display windows', () => {
+    const { HolidayRules: rules } = setup();
+    const entry = (folder, data) => ({ folder, description: JSON.stringify(data), images: [] });
+    const catalog = [
+        entry('Heroes', { name: 'День Героев Отечества', title: 'Праздничная подпись', date: { type: 'annual', month: 12, day: 9 } }),
+        { folder: 'Broken', description: '{', images: [] },
+        entry('День основания', { date: { type: 'anniversary' }, founded: '2019-12-09' }),
+        entry('Завтра', { date: { type: 'annual', month: 12, day: 10 }, before_days: 1 }),
+        entry('Вчера', { date: { type: 'annual', month: 12, day: 8 }, after_days: 1 }),
+    ];
+    const namesOn = date => Array.from(rules.calendarNames(catalog, rules.parse(date)));
+    assert.deepEqual(namesOn('2026-12-09'), ['День Героев Отечества', 'День основания']);
+    assert.deepEqual(namesOn('2026-12-10'), ['Завтра']);
+    assert.deepEqual(namesOn('2026-12-11'), []);
+});
 test('last and nth weekdays, monthly and weekly rules; missing fifth weekday skips', () => {
     const x = setup();
     assert.ok(x.resolve('2026-11-29', { type: 'weekday', month: 11, weekday: 7, occurrence: -1 }));

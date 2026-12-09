@@ -73,16 +73,34 @@ class HolidayRules {
         }
         return false;
     }
-    static resolve(description, beforeDefault, afterDefault, today = this.today(), report = () => {}) {
+    static readDescription(description, report = () => {}) {
         const data = JSON.parse(description.replace(/^\uFEFF/, ''));
         if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('опись должна быть объектом');
-        if (data.title !== undefined && typeof data.title !== 'string') throw new Error('title должна быть строкой');
-        const before = this.window(data.before_days ?? beforeDefault), after = this.window(data.after_days ?? afterDefault);
         let founded;
         if (data.founded !== undefined) {
             try { founded = this.parse(data.founded); } catch (error) { report(error.message); }
         }
         this.validate(data.date, founded);
+        return { data, founded };
+    }
+    static calendarNames(catalog, today = this.today()) {
+        const names = [];
+        for (const item of catalog) {
+            if (item.error) continue;
+            try {
+                const { data, founded } = this.readDescription(item.description);
+                if (!this.matches(data.date, today, founded)) continue;
+                names.push((typeof data.name === 'string' && data.name.trim()) || item.folder);
+            } catch {
+                // A broken description must not hide the rest of the calendar.
+            }
+        }
+        return names;
+    }
+    static resolve(description, beforeDefault, afterDefault, today = this.today(), report = () => {}) {
+        const { data, founded } = this.readDescription(description, report);
+        if (data.title !== undefined && typeof data.title !== 'string') throw new Error('title должна быть строкой');
+        const before = this.window(data.before_days ?? beforeDefault), after = this.window(data.after_days ?? afterDefault);
         // A single card even when windows of recurring events overlap.
         // Nearest occurrence wins; on a tie prefer the forthcoming one.
         let occurrence;

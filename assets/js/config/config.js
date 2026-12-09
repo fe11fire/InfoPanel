@@ -120,7 +120,7 @@ class Config {
             Present.refitVisibleTitle();
             if (typeof Holidays !== 'undefined') Holidays.refitVisibleTitle();
         }
-
+        void updateCalendarHolidays();
     }
 
     static updateElementsSize(config) {

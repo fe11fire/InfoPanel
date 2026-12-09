@@ -73,6 +73,16 @@ body {
   line-height: 1.8;
 }
 
+#calendar_holidays {
+  margin-top: 0.35em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+#calendar_holidays li + li {
+  margin-top: 0.35em;
+}
+
 #div_clock p {
   font-size: var(--clock_size);
   font-family: var(--font_clock, fontClock);
